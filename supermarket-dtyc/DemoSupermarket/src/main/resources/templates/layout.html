@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:replace="${title}">Siêu thị</title>
+    <title th:replace="${title}">FreshMart · Quản lý siêu thị</title>
     <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css}">
     <link rel="stylesheet" th:href="@{/css/app.css}">
@@ -16,16 +16,16 @@
             <span class="brand-logo"><i class="bi bi-basket2-fill"></i></span>
             <span>
                 <span class="brand-name">FreshMart</span>
-                <small class="brand-sub">Quản lý siêu thị</small>
+                <small class="brand-sub">Hệ thống quản lý siêu thị</small>
             </span>
         </a>
 
         <div class="nav-section">Tổng quan</div>
         <a th:href="@{/}" class="nav-item" th:classappend="${menu == 'dashboard'} ? 'active'">
-            <i class="bi bi-speedometer2"></i> Dashboard
+            <i class="bi bi-grid-1x2-fill"></i> Dashboard
         </a>
 
-        <div class="nav-section">Nghiệp vụ chính</div>
+        <div class="nav-section">2 Module chính</div>
         <a th:href="@{/nhap-kho}" class="nav-item" th:classappend="${menu == 'nhap-kho'} ? 'active'">
             <i class="bi bi-box-arrow-in-down"></i> Nhập kho
             <span class="nav-tag">Module 1</span>
@@ -35,27 +35,43 @@
             <span class="nav-tag">Module 2</span>
         </a>
 
-        <div class="nav-section">Tra cứu</div>
+        <div class="nav-section">Tra cứu &amp; Đối chiếu</div>
         <a th:href="@{/san-pham}" class="nav-item" th:classappend="${menu == 'san-pham'} ? 'active'">
             <i class="bi bi-boxes"></i> Sản phẩm &amp; tồn kho
         </a>
         <a th:href="@{/tra-cuu}" class="nav-item" th:classappend="${menu == 'tra-cuu'} ? 'active'">
-            <i class="bi bi-upc-scan"></i> Tra cứu mã định danh
+            <i class="bi bi-upc-scan"></i> Truy vết serial
         </a>
 
         <div class="sidebar-footer">
-            <i class="bi bi-database"></i> PostgreSQL · supermarket
+            <div class="fw-semibold text-dark mb-1"><span class="db-dot"></span>PostgreSQL đang kết nối</div>
+            <div>Database: <span class="font-monospace">supermarket</span></div>
         </div>
     </aside>
 
     <!-- ============ NOI DUNG ============ -->
     <div class="content">
-        <div class="container-fluid py-4 px-4">
-            <div th:if="${success}" class="alert alert-success alert-dismissible fade show shadow-sm flash" role="alert">
+        <header class="topbar">
+            <div class="topbar-info">
+                <i class="bi bi-mortarboard text-success"></i>
+                <span>Demo Đặc tả yêu cầu · <b>Nhập kho &amp; Bán hàng siêu thị</b></span>
+            </div>
+            <div class="topbar-actions">
+                <a th:href="@{/nhap-kho/moi}" class="btn btn-sm btn-outline-brand">
+                    <i class="bi bi-plus-circle me-1"></i>Lập phiếu nhập
+                </a>
+                <a th:href="@{/don-hang/moi}" class="btn btn-sm btn-brand">
+                    <i class="bi bi-cart-plus me-1"></i>Tạo đơn hàng
+                </a>
+            </div>
+        </header>
+
+        <div class="main-wrap">
+            <div th:if="${success}" class="alert alert-success alert-dismissible fade show shadow-sm flash mb-3" role="alert">
                 <i class="bi bi-check-circle-fill me-2"></i><span th:text="${success}"></span>
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
-            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show shadow-sm flash" role="alert">
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show shadow-sm flash mb-3" role="alert">
                 <i class="bi bi-exclamation-triangle-fill me-2"></i><span th:text="${error}"></span>
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>

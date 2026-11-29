@@ -27,7 +27,7 @@
                 <div><b>Đơn hàng đã bị hủy.</b><br><small>Các sản phẩm (nếu đã xuất) đã được trả về kho.</small></div>
             </div>
             <div th:unless="${d.trangThai == 'DA_HUY'}" class="stepper">
-                <div class="progress-line" th:style="|width: ${buocHienTai * 28}%|"></div>
+                <div class="progress-line" th:style="|width: ${buocHienTai * 25}%|"></div>
                 <div th:each="t, it : ${quyTrinh}" class="step"
                      th:classappend="${it.index < buocHienTai or (it.index == buocHienTai and t == 'HOAN_THANH')} ? 'done' : (${it.index == buocHienTai} ? 'current')">
                     <div class="dot"><i class="bi" th:classappend="${@ui.icon(t)}"></i></div>

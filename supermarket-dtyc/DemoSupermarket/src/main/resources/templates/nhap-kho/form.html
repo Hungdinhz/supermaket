@@ -16,7 +16,7 @@
             <!-- Thong tin phieu -->
             <div class="col-xl-4">
                 <div class="card">
-                    <div class="card-header"><i class="bi bi-file-earmark-text me-2"></i>Thông tin phiếu (PNK)</div>
+                    <div class="card-header"><span class="step-badge">1</span>Thông tin phiếu nhập (PNK)</div>
                     <div class="card-body">
                         <div class="mb-3">
                             <label class="form-label">Nhân viên lập phiếu <span class="text-danger">*</span></label>
@@ -54,9 +54,17 @@
             <!-- Chi tiet -->
             <div class="col-xl-8">
                 <div class="card">
-                    <div class="card-header d-flex justify-content-between align-items-center">
-                        <span><i class="bi bi-list-check me-2"></i>Chi tiết hàng nhập (CTPNK)</span>
-                        <button type="button" id="add-line" class="btn btn-sm btn-outline-success"><i class="bi bi-plus-lg me-1"></i>Thêm dòng</button>
+                    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <span><span class="step-badge">2</span>Chi tiết hàng nhập (CTPNK)
+                            <span id="ncc-filter-badge" class="badge text-bg-info ms-2 d-none"></span>
+                        </span>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="form-check form-switch mb-0 small">
+                                <input class="form-check-input" type="checkbox" id="show-all-sp">
+                                <label class="form-check-label text-muted" for="show-all-sp">Hiện tất cả SP</label>
+                            </div>
+                            <button type="button" id="add-line" class="btn btn-sm btn-outline-brand"><i class="bi bi-plus-lg me-1"></i>Thêm dòng</button>
+                        </div>
                     </div>
                     <div class="table-responsive">
                         <table class="table line-table" id="lines" data-mode="nhap">
@@ -72,7 +80,7 @@
                                         <option value="">— Chọn sản phẩm —</option>
                                         <option th:each="sp : ${dsSanPham}" th:value="${sp.maSanPham}"
                                                 th:text="${sp.maSanPham + ' · ' + sp.ten}"
-                                                th:data-ton="${sp.soLuong}" th:data-dvt="${sp.donViTinh}" th:data-gia="${sp.giaBan}"
+                                                th:data-ton="${sp.soLuong}" th:data-dvt="${sp.donViTinh}" th:data-gia="${sp.giaBan}" th:data-th="${sp.tenThuongHieu}"
                                                 th:selected="${sp.maSanPham == d.maSanPham}"></option>
                                     </select>
                                     <div class="stock-hint text-muted"></div>
@@ -116,7 +124,7 @@
                 <select class="form-select sp" name="chiTiet[__i__].maSanPham">
                     <option value="">— Chọn sản phẩm —</option>
                     <option th:each="sp : ${dsSanPham}" th:value="${sp.maSanPham}" th:text="${sp.maSanPham + ' · ' + sp.ten}"
-                            th:data-ton="${sp.soLuong}" th:data-dvt="${sp.donViTinh}" th:data-gia="${sp.giaBan}"></option>
+                            th:data-ton="${sp.soLuong}" th:data-dvt="${sp.donViTinh}" th:data-gia="${sp.giaBan}" th:data-th="${sp.tenThuongHieu}"></option>
                 </select>
                 <div class="stock-hint text-muted"></div>
             </td>

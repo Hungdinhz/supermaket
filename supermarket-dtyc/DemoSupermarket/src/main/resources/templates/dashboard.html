@@ -6,68 +6,118 @@
 <main>
     <div class="page-header">
         <div>
-            <h1>Xin chào 👋</h1>
-            <div class="crumb">Tổng quan hoạt động nhập kho &amp; bán hàng của siêu thị</div>
+            <h1>Tổng quan hệ thống</h1>
+            <div class="crumb">Theo dõi tồn kho, phiếu nhập hàng và tiến độ xử lý đơn bán</div>
         </div>
         <div class="d-flex gap-2">
-            <a th:href="@{/nhap-kho/moi}" class="btn btn-outline-success"><i class="bi bi-box-arrow-in-down me-1"></i>Lập phiếu nhập</a>
+            <a th:href="@{/nhap-kho/moi}" class="btn btn-outline-brand"><i class="bi bi-box-arrow-in-down me-1"></i>Lập phiếu nhập</a>
             <a th:href="@{/don-hang/moi}" class="btn btn-brand"><i class="bi bi-cart-plus me-1"></i>Tạo đơn hàng</a>
         </div>
     </div>
 
+    <!-- ============ 4 THE THONG KE SACH, DIU MAT ============ -->
     <div class="row g-3 mb-4">
-        <div class="col-md-6 col-xl-3">
-            <div class="stat stat-green">
-                <div class="label">Sản phẩm đang quản lý</div>
-                <div class="value" th:text="${tk.soSanPham}">0</div>
-                <div class="sub">Tổng tồn kho: <b th:text="${@ui.number(tk.tongTonKho)}"></b> đơn vị</div>
-                <i class="bi bi-boxes bg-icon"></i>
-            </div>
-        </div>
-        <div class="col-md-6 col-xl-3">
-            <div class="stat stat-blue">
-                <div class="label">Phiếu nhập kho</div>
-                <div class="value" th:text="${tk.soPhieuNhap}">0</div>
-                <div class="sub">Giá trị nhập: <b th:text="${@ui.money(tk.tongTienNhap)}"></b></div>
-                <i class="bi bi-box-arrow-in-down bg-icon"></i>
-            </div>
-        </div>
-        <div class="col-md-6 col-xl-3">
-            <a th:href="@{/don-hang(trangThai='CHO_XAC_NHAN')}" class="text-decoration-none">
-                <div class="stat stat-orange">
-                    <div class="label">Đơn chờ xác nhận</div>
-                    <div class="value" th:text="${tk.donChoXacNhan}">0</div>
-                    <div class="sub">Bấm để xử lý ngay →</div>
-                    <i class="bi bi-hourglass-split bg-icon"></i>
+        <div class="col-sm-6 col-xl-3">
+            <a th:href="@{/san-pham}" class="text-decoration-none">
+                <div class="kpi-card">
+                    <div>
+                        <div class="label">Sản phẩm đang quản lý</div>
+                        <div class="value" th:text="${tk.soSanPham}">0</div>
+                        <div class="sub">Tổng tồn kho: <b class="text-dark" th:text="${@ui.number(tk.tongTonKho)}"></b> đơn vị</div>
+                    </div>
+                    <div class="kpi-icon kpi-teal"><i class="bi bi-boxes"></i></div>
                 </div>
             </a>
         </div>
-        <div class="col-md-6 col-xl-3">
-            <div class="stat stat-purple">
-                <div class="label">Doanh thu (đơn hoàn thành)</div>
-                <div class="value" th:text="${@ui.money(tk.doanhThu)}">0</div>
-                <div class="sub" th:text="${(demDon['HOAN_THANH'] ?: 0) + ' đơn đã giao thành công'}"></div>
-                <i class="bi bi-cash-stack bg-icon"></i>
+        <div class="col-sm-6 col-xl-3">
+            <a th:href="@{/nhap-kho}" class="text-decoration-none">
+                <div class="kpi-card">
+                    <div>
+                        <div class="label">Phiếu nhập kho (Module 1)</div>
+                        <div class="value" th:text="${tk.soPhieuNhap}">0</div>
+                        <div class="sub">Giá trị nhập: <b class="text-dark" th:text="${@ui.money(tk.tongTienNhap)}"></b></div>
+                    </div>
+                    <div class="kpi-icon kpi-blue"><i class="bi bi-box-arrow-in-down"></i></div>
+                </div>
+            </a>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <a th:href="@{/don-hang(trangThai='CHO_XAC_NHAN')}" class="text-decoration-none">
+                <div class="kpi-card">
+                    <div>
+                        <div class="label">Đơn chờ xác nhận</div>
+                        <div class="value" th:text="${tk.donChoXacNhan}">0</div>
+                        <div class="sub text-warning-emphasis fw-medium">Bấm để xác nhận ngay →</div>
+                    </div>
+                    <div class="kpi-icon kpi-amber"><i class="bi bi-hourglass-split"></i></div>
+                </div>
+            </a>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <a th:href="@{/don-hang(trangThai='HOAN_THANH')}" class="text-decoration-none">
+                <div class="kpi-card">
+                    <div>
+                        <div class="label">Doanh thu (Module 2)</div>
+                        <div class="value money" th:text="${@ui.money(tk.doanhThu)}">0 ₫</div>
+                        <div class="sub" th:text="${(demDon['HOAN_THANH'] ?: 0) + ' đơn đã giao thành công'}"></div>
+                    </div>
+                    <div class="kpi-icon kpi-indigo"><i class="bi bi-cash-stack"></i></div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- ============ LUONG DEMO 3 BUOC (TRINH BAY VOI THAY) ============ -->
+    <div class="demo-flow">
+        <div class="demo-flow-title"><i class="bi bi-signpost-split me-1"></i>Luồng nghiệp vụ Demo (bấm vào từng bước để trình bày)</div>
+        <div class="row g-2">
+            <div class="col-md-4">
+                <a th:href="@{/nhap-kho/moi}" class="demo-step">
+                    <span class="demo-step-num">1</span>
+                    <div>
+                        <div class="demo-step-title">Module 1: Nhập kho</div>
+                        <div class="demo-step-desc">Lập PNK + CTPNK → tự sinh mã SPCUTHE, cộng tồn kho</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a th:href="@{/don-hang/moi}" class="demo-step">
+                    <span class="demo-step-num">2</span>
+                    <div>
+                        <div class="demo-step-title">Module 2: Bán hàng &amp; Xử lý đơn</div>
+                        <div class="demo-step-desc">Đặt DON → NV xác nhận xuất serial FIFO, trừ tồn kho</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a th:href="@{/tra-cuu}" class="demo-step">
+                    <span class="demo-step-num">3</span>
+                    <div>
+                        <div class="demo-step-title">Truy vết mã định danh</div>
+                        <div class="demo-step-desc">Tra 1 mã SPCUTHE → thấy đủ Phiếu nhập gốc &amp; Đơn bán</div>
+                    </div>
+                </a>
             </div>
         </div>
     </div>
 
+    <!-- ============ BANG GAN DAY ============ -->
     <div class="row g-3">
         <div class="col-xl-6">
             <div class="card h-100">
-                <div class="card-header d-flex justify-content-between">
+                <div class="card-header d-flex justify-content-between align-items-center">
                     <span><i class="bi bi-box-arrow-in-down me-2"></i>Phiếu nhập gần đây</span>
-                    <a th:href="@{/nhap-kho}" class="small text-decoration-none">Xem tất cả</a>
+                    <a th:href="@{/nhap-kho}" class="small text-decoration-none fw-medium">Xem tất cả →</a>
                 </div>
                 <div class="table-responsive">
                     <table class="table table-hover">
-                        <thead><tr><th>Số phiếu</th><th>Ngày</th><th>Nhà cung cấp</th><th class="text-end">Tổng tiền</th><th></th></tr></thead>
+                        <thead><tr><th>Số phiếu</th><th>Ngày</th><th>Nhà cung cấp</th><th class="text-end">Tổng tiền</th><th>Trạng thái</th></tr></thead>
                         <tbody>
                         <tr th:each="p : ${phieuGanNhat}" class="clickable" th:data-href="@{/nhap-kho/{s}(s=${p.stt})}">
                             <td><b th:text="'#' + ${p.stt}"></b></td>
-                            <td th:text="${#temporals.format(p.ngayGio, 'dd/MM HH:mm')}"></td>
+                            <td class="text-muted" th:text="${#temporals.format(p.ngayGio, 'dd/MM HH:mm')}"></td>
                             <td th:text="${p.tenNhaCungCap}"></td>
-                            <td class="text-end money" th:text="${@ui.money(p.tongTien)}"></td>
+                            <td class="text-end money fw-semibold" th:text="${@ui.money(p.tongTien)}"></td>
                             <td><span class="badge" th:classappend="'text-bg-' + ${@ui.color(p.trangThai)}" th:text="${@ui.label(p.trangThai)}"></span></td>
                         </tr>
                         </tbody>
@@ -77,19 +127,19 @@
         </div>
         <div class="col-xl-6">
             <div class="card h-100">
-                <div class="card-header d-flex justify-content-between">
+                <div class="card-header d-flex justify-content-between align-items-center">
                     <span><i class="bi bi-cart-check me-2"></i>Đơn hàng gần đây</span>
-                    <a th:href="@{/don-hang}" class="small text-decoration-none">Xem tất cả</a>
+                    <a th:href="@{/don-hang}" class="small text-decoration-none fw-medium">Xem tất cả →</a>
                 </div>
                 <div class="table-responsive">
                     <table class="table table-hover">
-                        <thead><tr><th>Số đơn</th><th>Ngày</th><th>Khách hàng</th><th class="text-end">Tổng tiền</th><th></th></tr></thead>
+                        <thead><tr><th>Số đơn</th><th>Ngày</th><th>Khách hàng</th><th class="text-end">Tổng tiền</th><th>Trạng thái</th></tr></thead>
                         <tbody>
                         <tr th:each="d : ${donGanNhat}" class="clickable" th:data-href="@{/don-hang/{s}(s=${d.stt})}">
                             <td><b th:text="'#' + ${d.stt}"></b></td>
-                            <td th:text="${#temporals.format(d.ngayGio, 'dd/MM HH:mm')}"></td>
+                            <td class="text-muted" th:text="${#temporals.format(d.ngayGio, 'dd/MM HH:mm')}"></td>
                             <td th:text="${d.tenKhachHang}"></td>
-                            <td class="text-end money" th:text="${@ui.money(d.tongTien)}"></td>
+                            <td class="text-end money fw-semibold" th:text="${@ui.money(d.tongTien)}"></td>
                             <td><span class="badge" th:classappend="'text-bg-' + ${@ui.color(d.trangThai)}" th:text="${@ui.label(d.trangThai)}"></span></td>
                         </tr>
                         </tbody>
@@ -106,12 +156,12 @@
                         <tbody>
                         <tr th:each="sp : ${sapHet}">
                             <td><span class="code" th:text="${sp.maSanPham}"></span></td>
-                            <td th:text="${sp.ten}"></td>
-                            <td th:text="${sp.tenLoai}"></td>
+                            <td class="fw-medium" th:text="${sp.ten}"></td>
+                            <td class="text-muted" th:text="${sp.tenLoai}"></td>
                             <td class="text-end"><span class="badge text-bg-danger" th:text="${sp.soLuong + ' ' + sp.donViTinh}"></span></td>
-                            <td class="text-end"><a th:href="@{/nhap-kho/moi}" class="btn btn-sm btn-outline-success">Nhập thêm</a></td>
+                            <td class="text-end"><a th:href="@{/nhap-kho/moi}" class="btn btn-sm btn-outline-brand">Nhập thêm</a></td>
                         </tr>
-                        <tr th:if="${#lists.isEmpty(sapHet)}"><td colspan="5" class="empty"><i class="bi bi-emoji-smile"></i>Tất cả sản phẩm đều đủ hàng</td></tr>
+                        <tr th:if="${#lists.isEmpty(sapHet)}"><td colspan="5" class="empty"><i class="bi bi-check2-circle text-success"></i>Tất cả sản phẩm hiện đều đủ hàng tồn kho</td></tr>
                         </tbody>
                     </table>
                 </div>

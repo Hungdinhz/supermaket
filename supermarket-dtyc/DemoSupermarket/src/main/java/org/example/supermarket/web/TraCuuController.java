@@ -90,14 +90,14 @@ public class TraCuuController {
     public static class ErrorAdvice {
         @ExceptionHandler(BusinessException.class)
         public String business(BusinessException e, Model model) {
-            model.addAttribute("title", "Không tìm thấy dữ liệu");
+            model.addAttribute("errorTitle", "Không tìm thấy dữ liệu");
             model.addAttribute("message", e.getMessage());
             return "error-page";
         }
 
         @ExceptionHandler(DataAccessException.class)
         public String db(DataAccessException e, Model model) {
-            model.addAttribute("title", "Lỗi cơ sở dữ liệu");
+            model.addAttribute("errorTitle", "Lỗi kết nối cơ sở dữ liệu");
             model.addAttribute("message", e.getMostSpecificCause().getMessage());
             return "error-page";
         }

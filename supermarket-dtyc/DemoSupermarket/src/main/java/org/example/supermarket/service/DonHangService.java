@@ -2,15 +2,13 @@ package org.example.supermarket.service;
 
 import org.example.supermarket.model.Forms.DonHangForm;
 import org.example.supermarket.model.Forms.Dong;
-import org.example.supermarket.model.Models.CtDon;
 import org.example.supermarket.model.Models.Don;
 import org.example.supermarket.model.Models.SanPham;
 import org.example.supermarket.model.Models.TaiKhoan;
+import org.example.supermarket.pattern.state.DonStateFactory;
 import org.example.supermarket.repository.DonRepository;
 import org.example.supermarket.repository.SanPhamRepository;
-import org.example.supermarket.repository.SpCuTheRepository;
 import org.example.supermarket.repository.TaiKhoanRepository;
-import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,32 +19,27 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * MODULE 2 - BAN HANG / DON HANG
+ * MODULE 2 - BAN HANG / DON HANG (Facade + Context cua State Pattern 6.18)
  * <p>
- * Quy trinh: CHO_XAC_NHAN -> DA_XAC_NHAN -> DANG_GIAO -> HOAN_THANH
- *                 \______________\______> DA_HUY
- * <ul>
- *   <li>Dat don: chi kiem tra du hang, chua tru kho (chua co nhan vien xu ly - email_nhan_vien NULL).</li>
- *   <li>Xac nhan: gan nhan vien, lay serial FIFO -> DA_BAN, tru ton kho.</li>
- *   <li>Huy (truoc khi giao): tra serial ve kho, cong lai ton kho.</li>
- * </ul>
+ * Vong doi trang thai: CHO_XAC_NHAN -> DA_XAC_NHAN -> DANG_GIAO -> HOAN_THANH
+ *                           \______________\______> DA_HUY
+ * Moi trang thai duoc dong goi trong 1 class rieng cai dat {@code DonState}.
  */
 @Service
 public class DonHangService {
     private final DonRepository donRepo;
     private final SanPhamRepository sanPhamRepo;
-    private final SpCuTheRepository spCuTheRepo;
     private final TaiKhoanRepository taiKhoanRepo;
+    private final DonStateFactory stateFactory;
 
     public DonHangService(DonRepository donRepo, SanPhamRepository sanPhamRepo,
-                          SpCuTheRepository spCuTheRepo, TaiKhoanRepository taiKhoanRepo) {
+                          TaiKhoanRepository taiKhoanRepo, DonStateFactory stateFactory) {
         this.donRepo = donRepo;
         this.sanPhamRepo = sanPhamRepo;
-        this.spCuTheRepo = spCuTheRepo;
         this.taiKhoanRepo = taiKhoanRepo;
+        this.stateFactory = stateFactory;
     }
 
-    /** So luong co the ban = min(ton kho so sach, so ca the thuc te con trong kho) */
     public static int coTheBan(SanPham sp) {
         return sp.coTheBan();
     }
@@ -101,64 +94,34 @@ public class DonHangService {
         int sttDon = donRepo.insertDon(TrangThai.DON_CHO_XAC_NHAN, tong, ten, sdt, diaChi,
                 f.getPhuongThucThanhToan(), TrangThai.TT_CHUA_THANH_TOAN, ghiChu, kh.email());
         for (int i = 0; i < dongs.size(); i++) {
-            // Don gia ban = gia ban hien tai cua SP (luu lai de sau nay SP doi gia thi don cu khong bi anh huong)
             donRepo.insertChiTiet(sttDon, sps.get(i).maSanPham(), dongs.get(i).getSoLuong(), sps.get(i).giaBan());
         }
         return sttDon;
     }
 
-    // =========================== XAC NHAN ===========================
+    // ============ CHUYEN TRANG THAI QUA STATE PATTERN (6.18) ============
     @Transactional
     public void xacNhan(int stt, String emailNhanVien) {
         Don don = layDon(stt);
-        yeuCauTrangThai(don, TrangThai.DON_CHO_XAC_NHAN);
-        if (emailNhanVien == null || emailNhanVien.isBlank())
-            throw new BusinessException("Vui lòng chọn nhân viên xử lý đơn.");
-        TaiKhoan nv = taiKhoanRepo.findByEmail(emailNhanVien)
-                .orElseThrow(() -> new BusinessException("Nhân viên không tồn tại."));
-        if (!List.of(TrangThai.NHAN_VIEN, TrangThai.ADMIN).contains(nv.loaiTaiKhoan()))
-            throw new BusinessException("Người xử lý phải là nhân viên.");
-
-        for (CtDon ct : donRepo.findChiTiet(stt)) {
-            if (!sanPhamRepo.truTonKho(ct.maSanPham(), ct.soLuong()))
-                throw new BusinessException("Tồn kho của \"" + ct.tenSanPham() + "\" không đủ (cần " + ct.soLuong() + ").");
-            // Lay serial FIFO (nhap truoc - xuat truoc)
-            List<Integer> serials = spCuTheRepo.layFifoTrongKho(ct.maSanPham(), ct.soLuong());
-            if (serials.size() < ct.soLuong()) {
-                // Neu du lieu mau ban dau chua sinh du SPCUTHE cho phieu nhap cu -> bo sung tu CTPNK
-                spCuTheRepo.boSungSerialTuPhieuNhapCu(ct.maSanPham(), ct.soLuong() - serials.size());
-                serials = spCuTheRepo.layFifoTrongKho(ct.maSanPham(), ct.soLuong());
-            }
-            if (serials.size() < ct.soLuong())
-                throw new BusinessException("Không đủ sản phẩm có mã định danh cho \"" + ct.tenSanPham()
-                        + "\". Hãy lập phiếu nhập kho thêm.");
-            for (Integer s : serials) spCuTheRepo.ganVaoDon(s, stt);
-        }
-        donRepo.xacNhan(stt, TrangThai.DON_DA_XAC_NHAN, emailNhanVien);
+        stateFactory.from(don.trangThai()).xacNhan(don, emailNhanVien);
     }
 
-    // =========================== GIAO HANG ===========================
     @Transactional
     public void giaoHang(int stt, String donViVanChuyen, String maVanDon) {
         Don don = layDon(stt);
-        yeuCauTrangThai(don, TrangThai.DON_DA_XAC_NHAN);
-        String dv = batBuoc(donViVanChuyen, "Đơn vị vận chuyển", 100);
-        String ma = batBuoc(maVanDon, "Mã vận đơn", 50).toUpperCase();
-        try {
-            donRepo.giaoHang(stt, TrangThai.DON_DANG_GIAO, dv, ma);
-        } catch (DuplicateKeyException e) {
-            throw new BusinessException("Mã vận đơn \"" + ma + "\" đã được dùng cho đơn khác (mã vận đơn là duy nhất).");
-        }
+        stateFactory.from(don.trangThai()).giaoHang(don, donViVanChuyen, maVanDon);
     }
 
-    // =========================== HOAN THANH ===========================
     @Transactional
     public void hoanThanh(int stt) {
         Don don = layDon(stt);
-        yeuCauTrangThai(don, TrangThai.DON_DANG_GIAO);
-        donRepo.updateTrangThai(stt, TrangThai.DON_HOAN_THANH);
-        // Giao thanh cong => da thu tien (COD) / da thanh toan
-        donRepo.updateThanhToan(stt, TrangThai.TT_DA_THANH_TOAN);
+        stateFactory.from(don.trangThai()).hoanThanh(don);
+    }
+
+    @Transactional
+    public void huy(int stt) {
+        Don don = layDon(stt);
+        stateFactory.from(don.trangThai()).huy(don);
     }
 
     @Transactional
@@ -169,28 +132,9 @@ public class DonHangService {
         donRepo.updateThanhToan(stt, TrangThai.TT_DA_THANH_TOAN);
     }
 
-    // =========================== HUY DON ===========================
-    @Transactional
-    public void huy(int stt) {
-        Don don = layDon(stt);
-        yeuCauTrangThai(don, TrangThai.DON_CHO_XAC_NHAN, TrangThai.DON_DA_XAC_NHAN);
-        if (TrangThai.DON_DA_XAC_NHAN.equals(don.trangThai())) {
-            // Da tru kho luc xac nhan -> hoan lai
-            spCuTheRepo.traVeKho(stt);
-            for (CtDon ct : donRepo.findChiTiet(stt)) sanPhamRepo.congTonKho(ct.maSanPham(), ct.soLuong());
-        }
-        donRepo.updateTrangThai(stt, TrangThai.DON_DA_HUY);
-    }
-
     // =========================== tien ich ===========================
     private Don layDon(int stt) {
         return donRepo.findById(stt).orElseThrow(() -> new BusinessException("Không tìm thấy đơn hàng #" + stt));
-    }
-
-    private void yeuCauTrangThai(Don don, String... hopLe) {
-        if (!List.of(hopLe).contains(don.trangThai()))
-            throw new BusinessException("Thao tác không hợp lệ: đơn #" + don.stt()
-                    + " đang ở trạng thái " + don.trangThai() + ".");
     }
 
     private String batBuoc(String v, String ten, int maxLen) {

@@ -6,6 +6,7 @@ import org.example.supermarket.model.Models.CtPhieuNhap;
 import org.example.supermarket.model.Models.PhieuNhap;
 import org.example.supermarket.model.Models.SanPham;
 import org.example.supermarket.model.Models.TaiKhoan;
+import org.example.supermarket.pattern.strategy.SerialGeneratorStrategy;
 import org.example.supermarket.repository.PhieuNhapRepository;
 import org.example.supermarket.repository.SanPhamRepository;
 import org.example.supermarket.repository.SpCuTheRepository;
@@ -33,13 +34,16 @@ public class NhapKhoService {
     private final SanPhamRepository sanPhamRepo;
     private final SpCuTheRepository spCuTheRepo;
     private final TaiKhoanRepository taiKhoanRepo;
+    private final SerialGeneratorStrategy serialStrategy;
 
     public NhapKhoService(PhieuNhapRepository phieuNhapRepo, SanPhamRepository sanPhamRepo,
-                          SpCuTheRepository spCuTheRepo, TaiKhoanRepository taiKhoanRepo) {
+                          SpCuTheRepository spCuTheRepo, TaiKhoanRepository taiKhoanRepo,
+                          SerialGeneratorStrategy serialStrategy) {
         this.phieuNhapRepo = phieuNhapRepo;
         this.sanPhamRepo = sanPhamRepo;
         this.spCuTheRepo = spCuTheRepo;
         this.taiKhoanRepo = taiKhoanRepo;
+        this.serialStrategy = serialStrategy;
     }
 
     @Transactional
@@ -83,9 +87,9 @@ public class NhapKhoService {
             // ---- 3. INSERT CTPNK ----
             phieuNhapRepo.insertChiTiet(sttPnk, d.getMaSanPham(), d.getSoLuong(), d.getDonGia());
 
-            // ---- 4. Sinh SPCUTHE: moi don vi 1 ma dinh danh ----
+            // ---- 4. Sinh SPCUTHE qua Strategy Pattern (6.19) ----
             for (int k = 1; k <= d.getSoLuong(); k++) {
-                String ma = "SN-%s-P%d-%04d".formatted(d.getMaSanPham(), sttPnk, k);
+                String ma = serialStrategy.taoMa(d.getMaSanPham(), sttPnk, k);
                 spCuTheRepo.insert(ma, d.getMaSanPham(), sttPnk, TrangThai.SP_TRONG_KHO);
             }
 
