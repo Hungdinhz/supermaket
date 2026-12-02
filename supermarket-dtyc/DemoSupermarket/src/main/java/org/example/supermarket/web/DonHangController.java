@@ -95,6 +95,15 @@ public class DonHangController {
         return "don-hang/detail";
     }
 
+    @GetMapping("/{stt}/hoa-don")
+    public String hoaDon(@PathVariable int stt, Model model) {
+        Don d = donRepo.findById(stt).orElseThrow(() -> new BusinessException("Không tìm thấy đơn hàng #" + stt));
+        model.addAttribute("d", d);
+        model.addAttribute("chiTiet", donRepo.findChiTiet(stt));
+        model.addAttribute("serials", spCuTheRepo.findByDon(stt));
+        return "don-hang/hoa-don";
+    }
+
     @PostMapping("/{stt}/xac-nhan")
     public String xacNhan(@PathVariable int stt, @RequestParam(required = false) String emailNhanVien,
                           RedirectAttributes ra) {

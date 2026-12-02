@@ -43,6 +43,7 @@
                 <thead>
                 <tr>
                     <th>Mã SP</th>
+                    <th class="text-center" style="width:76px">Hình ảnh</th>
                     <th>Tên sản phẩm</th>
                     <th>Loại / Thương hiệu</th>
                     <th class="text-end">Giá bán</th>
@@ -56,6 +57,15 @@
                 <tbody>
                 <tr th:each="sp : ${ds}">
                     <td><span class="code" th:text="${sp.maSanPham}"></span></td>
+                    <td class="text-center">
+                        <img th:if="${sp.hinhAnh != null and !#strings.isEmpty(sp.hinhAnh)}"
+                             th:src="${sp.hinhAnh}" th:alt="${sp.ten}"
+                             class="sp-thumb"
+                             data-bs-toggle="modal" data-bs-target="#imgModal"
+                             th:data-img="${sp.hinhAnh}" th:data-name="${sp.maSanPham + ' · ' + sp.ten}">
+                        <span th:unless="${sp.hinhAnh != null and !#strings.isEmpty(sp.hinhAnh)}"
+                              class="badge text-bg-secondary">Chưa có</span>
+                    </td>
                     <td>
                         <div class="fw-semibold" th:text="${sp.ten}"></div>
                         <small class="text-muted" th:text="${sp.moTa ?: ''}"></small>
@@ -82,11 +92,33 @@
                         <span class="badge" th:classappend="'text-bg-' + ${@ui.color(sp.trangThai)}" th:text="${@ui.label(sp.trangThai)}"></span>
                     </td>
                 </tr>
-                <tr th:if="${#lists.isEmpty(ds)}"><td colspan="9" class="empty"><i class="bi bi-inbox"></i>Không tìm thấy sản phẩm</td></tr>
+                <tr th:if="${#lists.isEmpty(ds)}"><td colspan="10" class="empty"><i class="bi bi-inbox"></i>Không tìm thấy sản phẩm</td></tr>
                 </tbody>
             </table>
         </div>
     </div>
+
+    <!-- Modal phong to anh san pham -->
+    <div class="modal fade" id="imgModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content">
+                <div class="modal-header py-2">
+                    <h6 class="modal-title small fw-bold" id="imgModalTitle"></h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center p-3">
+                    <img id="imgModalPic" src="" alt="" class="img-fluid rounded-3" style="max-height:240px">
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('imgModal')?.addEventListener('show.bs.modal', e => {
+            const img = e.relatedTarget;
+            document.getElementById('imgModalTitle').textContent = img.dataset.name || '';
+            document.getElementById('imgModalPic').src = img.dataset.img || '';
+        });
+    </script>
 </main>
 </body>
 </html>

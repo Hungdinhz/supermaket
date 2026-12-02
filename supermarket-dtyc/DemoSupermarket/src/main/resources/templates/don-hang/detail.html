@@ -15,7 +15,11 @@
         </div>
         <div class="d-flex gap-2">
             <a th:href="@{/don-hang}" class="btn btn-light"><i class="bi bi-arrow-left me-1"></i>Danh sách</a>
-            <a th:href="@{/don-hang/moi}" class="btn btn-brand"><i class="bi bi-cart-plus me-1"></i>Tạo đơn mới</a>
+            <a th:if="${d.trangThai != 'DA_HUY'}" th:href="@{/don-hang/{s}/hoa-don(s=${d.stt})}" target="_blank"
+               th:classappend="${d.trangThai == 'HOAN_THANH'} ? 'btn-brand' : 'btn-outline-brand'" class="btn">
+                <i class="bi bi-printer me-1"></i>Xem / In hóa đơn
+            </a>
+            <a th:href="@{/don-hang/moi}" class="btn btn-outline-secondary"><i class="bi bi-cart-plus me-1"></i>Tạo đơn mới</a>
         </div>
     </div>
 

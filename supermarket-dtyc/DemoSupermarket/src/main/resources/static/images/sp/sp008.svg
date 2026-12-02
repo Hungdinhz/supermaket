@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="120" height="120">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#bae6fd"/>
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="16" fill="url(#g)"/>
+  <path d="M26 26 L74 26 L66 78 Q65 83 59 83 L41 83 Q35 83 34 78 Z" fill="#fff" stroke="#0369a1" stroke-width="2.5"/>
+<rect x="22" y="20" width="56" height="8" rx="4" fill="#0369a1"/>
+<rect x="32" y="40" width="36" height="20" rx="4" fill="#0369a1" opacity="0.2"/>
+
+  <text x="50" y="54" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="800" fill="#0f172a">VINAMILK</text>
+  <rect x="14" y="85" width="72" height="12" rx="6" fill="#0f172a" opacity="0.78"/>
+  <text x="50" y="93.5" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="7.5" font-weight="700" fill="#ffffff">Sữa chua 100g</text>
+</svg>

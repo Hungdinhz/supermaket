@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="120" height="120">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fcd34d"/>
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="16" fill="url(#g)"/>
+  <path d="M26 22 Q50 16 74 22 L78 78 Q78 84 71 84 L29 84 Q22 84 22 78 Z" fill="#b45309"/>
+<rect x="28" y="34" width="44" height="28" rx="6" fill="#fff" opacity="0.95"/>
+
+  <text x="50" y="54" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="800" fill="#0f172a">ĐỆ NHẤT</text>
+  <rect x="14" y="85" width="72" height="12" rx="6" fill="#0f172a" opacity="0.78"/>
+  <text x="50" y="93.5" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="7.5" font-weight="700" fill="#ffffff">Phở Bò 5 gói</text>
+</svg>

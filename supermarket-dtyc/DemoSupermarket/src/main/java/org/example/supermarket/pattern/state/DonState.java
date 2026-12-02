@@ -4,8 +4,7 @@ import org.example.supermarket.model.Models.Don;
 import org.example.supermarket.service.BusinessException;
 
 /**
- * MAU THIET KE 6.18 - STATE PATTERN (Interface Trang thai Don hang)
- * <p>
+
  * Moi trang thai cua don hang (CHO_XAC_NHAN, DA_XAC_NHAN, DANG_GIAO, HOAN_THANH, DA_HUY)
  * la 1 class rieng cai dat interface nay va tu quyet dinh hanh dong nao duoc phep thuc hien.
  */

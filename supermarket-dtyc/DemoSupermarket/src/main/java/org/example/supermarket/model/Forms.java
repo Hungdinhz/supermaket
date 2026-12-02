@@ -4,9 +4,6 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Du lieu nhan tu form tren trinh duyet (Spring tu dong binding theo ten input).
- */
 public final class Forms {
     private Forms() {}
 
